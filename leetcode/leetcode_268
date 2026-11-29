@@ -1,0 +1,30 @@
+class Solution {
+    public int missingNumber(int[] nums) {
+            int n=nums.length;
+        // int a=0;
+        // for(int i=0;i<n;i++){
+        //     for(int j=i+1;j<n;j++)
+        //     {
+        //         if(nums[i]>nums[j]){
+        //             int temp=nums[j];
+        //             nums[i]=nums[j];
+        //             nums[j]=temp;
+        //         }
+        //     }
+        //     if(nums[i]!=i){
+        //             a=i;
+        //         }
+        //     else if(n!=i){
+        //         a=n;
+        //     }
+        // }
+        // return a;
+        int sum=0;
+        int Calculatedsum=n*(n+1)/2;
+        for(int i=0;i<n;i++){
+            sum=sum+nums[i];
+        }
+        return Calculatedsum-sum;
+        
+    }
+}
