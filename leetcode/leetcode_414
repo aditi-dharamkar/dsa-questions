@@ -1,0 +1,28 @@
+import java.util.Arrays;
+class Solution {
+    public int thirdMax(int[] nums) {
+        int max=Arrays.stream(nums).min().getAsInt();
+        int second=Arrays.stream(nums).min().getAsInt();
+        int third=Arrays.stream(nums).min().getAsInt();
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]>max){
+                third=second;
+                second=max;
+                max=nums[i];
+            }
+             else if(nums[i]>second && nums[i]!=max){
+                third=second;
+                second=nums[i];
+            }
+            else if(nums[i]>third && nums[i]!=second && nums[i] != max){
+                third=nums[i];
+            }
+        }
+        if(max>second && second>third){
+            return third;
+        }
+        
+        return max;
+        
+    }
+}
