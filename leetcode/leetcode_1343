@@ -1,0 +1,23 @@
+class Solution {
+    public int numOfSubarrays(int[] arr, int k, int threshold) {
+        int currentSum=0;
+        int count=0;
+        for(int i=0;i<k;i++){
+            currentSum+=arr[i];
+        }
+        int currentAvg=currentSum/k;
+        if(currentAvg>=threshold){
+                count++;
+            }
+        for(int j=k;j<arr.length;j++){
+            currentSum+=arr[j]-arr[j-k];
+             currentAvg=currentSum/k;
+
+            if(currentAvg>=threshold){
+                count++;
+            }
+   
+        }
+        return count;   
+    }
+}
