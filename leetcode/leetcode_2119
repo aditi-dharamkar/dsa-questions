@@ -1,0 +1,26 @@
+class Solution {
+    public boolean isSameAfterReversals(int num) {
+        //boolean a=false;
+        int original=num;
+        int reverse1=0;
+        int reverse2=0;
+        while(num!=0){
+            int digit=num%10;
+            reverse1=reverse1*10+digit;
+            num/=10;
+        }
+        num=reverse1;
+         while(num!=0){
+            int digit=num%10;
+            reverse2=reverse2*10+digit;
+            num/=10;
+        }
+        if(reverse2==original){
+            return true;
+        }
+        else{
+            return false;
+        }
+        
+    }
+}
