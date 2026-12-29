@@ -1,0 +1,66 @@
+class Solution {
+    public String reverseStr(String s, int k) {
+        char[] ch=s.toCharArray();
+        for(int i=0;i<ch.length;i+=2*k){
+            int left=i;
+            int right=Math.min(i+k-1,ch.length-1);
+            while(left<right){
+                char temp=ch[left];
+                ch[left]=ch[right];
+                ch[right]=temp;
+                left++;
+                right--;
+            }
+        }
+         String str=new String(ch);
+            return str;
+    }
+}
+
+brut force solve 33 test cases out of 60
+// class Solution {
+//     public String reverseStr(String s, int k) {
+//         char[] ch=s.toCharArray();
+//         int left=0;
+//         int right=k-1;
+//         if(ch.length==1){
+//             return s;
+//         }
+//         if(ch.length<k){
+//             right=ch.length-1;
+//            while(left<right){
+//                 char temp=ch[left];
+//                 ch[left]=ch[right];
+//                 ch[right]=temp;
+//                 left++;
+//                 right--;
+//            }
+//         }
+//         //if(left<k || ch.length<=k){
+//             while(left<right){
+//                 char temp=ch[left];
+//                 ch[left]=ch[right];
+//                 ch[right]=temp;
+//                 left++;
+//                 right--;
+//                 if(left==k){
+//                     break;
+//                 }
+//             }
+//         //}
+//         left=2*k;
+//         right=left+k-1;
+//          if(left==2*k && (right<ch.length && left<ch.length)){
+//             while(left<=right){
+//                 char temp=ch[left];
+//                 ch[left]=ch[right];
+//                 ch[right]=temp;
+//                 left++;
+//                 right--;
+//             }
+//         }
+//         String str=new String(ch);
+//         return str;
+        
+//     }
+// }
