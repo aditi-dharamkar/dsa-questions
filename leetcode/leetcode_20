@@ -1,0 +1,27 @@
+class Solution {
+    public boolean isValid(String s) {
+        Map<Character, Character> map=new HashMap<>();
+        Stack<Character> stack =new Stack<>();
+        map.put('(',')');
+        map.put('[',']');
+        map.put('{','}');
+
+        for(char c :s.toCharArray()){
+            if(map.containsKey(c)){
+                stack.push(c);
+            }
+            else{
+                if(stack.isEmpty()){
+                    return false;
+                }
+                char t=stack.pop();
+                if(map.get(t)!=c){
+                    return false;
+                }
+            }
+        }
+        return stack.isEmpty();
+    }
+}
+// Time complexity =o(n)-As in String we have to go through all at the end elements in char array.
+//Space complexity =o(n)as if there is no closing bracket in the String the still it is added in the stack.
